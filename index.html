@@ -202,26 +202,57 @@ section.block{position:relative;padding:clamp(72px,11vw,140px) clamp(18px,5vw,40
 @keyframes ringp{65%,90%{stroke-dashoffset:0}}
 .play{position:absolute;width:0;height:0;border-style:solid;border-width:13px 0 13px 20px;border-color:transparent transparent transparent var(--ink);translate:3px 0}
 
-/* install */
-.install{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
-.win{border-radius:24px;overflow:hidden;background:#15131d;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 90px rgba(0,0,0,.45),0 0 80px rgba(139,124,255,.14)}
-.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#1d1a27;font-size:13px;color:#bdb5a6}
+/* install: two coloured ways, then what happens next */
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.way{display:flex;flex-direction:column;border-radius:32px;padding:24px clamp(16px,2.4vw,28px) 26px;box-shadow:0 30px 70px rgba(0,0,0,.45);min-width:0}
+.way .tag{align-self:flex-start}
+.way.easy{background:linear-gradient(160deg,#ffd76f 0%,#ff9160 52%,#ff6296 100%);color:#2b1307}
+.way.dev{background:linear-gradient(160deg,#48ead2 0%,#62b1ff 52%,#a18cff 100%);color:#0a1230}
+.tag{display:inline-block;padding:5px 16px;border-radius:999px;background:rgba(255,255,255,.62);font-weight:700;font-size:15px}
+.way h3{font-size:clamp(36px,4.2vw,52px);margin:12px 0 2px}
+.way>p{font-weight:600}
+.moves{list-style:none;display:grid;gap:12px;margin-top:18px;counter-reset:m}
+.moves li{counter-increment:m;position:relative;background:rgba(255,255,255,.9);border-radius:22px;padding:14px 16px 16px;padding-inline-start:68px;color:#241a14}
+.moves li::before{content:counter(m);position:absolute;inset-inline-start:14px;top:16px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:900 22px/1 Zain,sans-serif;color:#fff;background:#f0552f}
+.moves li:nth-child(2)::before{background:#7c4dff}
+.moves li:nth-child(3)::before{background:#0d9483}
+.moves b{display:block;font-size:17.5px}
+.moves small{display:block;font-size:13.5px;color:#6a564a;line-height:1.7}
+.btn.dl{margin-top:10px;background:#1d1026;color:#fff;box-shadow:0 8px 0 rgba(29,16,38,.22);animation:hop 2.4s ease-in-out infinite}
+@keyframes hop{0%,70%,100%{translate:0 0}80%{translate:0 -6px}90%{translate:0 1px}}
+.drag{position:relative;height:84px;margin-top:10px}
+.drag .zone{position:absolute;inset-block:4px;left:0;width:66%;border:2px dashed #7c4dff;border-radius:16px;display:flex;align-items:center;justify-content:flex-end;padding-inline-end:18px;font-weight:700;color:#6231d6;background:rgba(124,77,255,.09)}
+.drag i{position:absolute;top:10px;right:4px;width:52px;height:64px;border-radius:8px 8px 8px 8px;background:linear-gradient(165deg,#ffc24b,#ff5d6c);color:#fff;font:800 13px/1 system-ui,sans-serif;font-style:normal;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;box-shadow:0 10px 20px rgba(80,20,40,.3);animation:drop 3.4s ease-in-out infinite;direction:ltr}
+.drag i::before{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 16px 16px 0;border-color:transparent #fff3 transparent transparent}
+@keyframes drop{0%,12%{right:4px;rotate:0deg;scale:1}55%{right:calc(54% - 26px);rotate:-9deg;scale:1.08}70%,88%{right:calc(54% - 26px);rotate:0deg;scale:.94}100%{right:4px}}
+.say{display:inline-flex;align-items:center;gap:12px;margin-top:10px;padding:10px 18px;border-radius:20px 20px 20px 4px;background:#1d1026;color:#fff;font-weight:700;font-size:16.5px}
+.say em,.row button{font-style:normal;font-size:12px;font-weight:700;padding:2px 11px;border-radius:999px;background:rgba(255,255,255,.18)}
+.term{margin-top:18px;border-radius:20px;overflow:hidden;background:#0f1024;color:#e9e7ff;box-shadow:0 18px 40px rgba(12,10,48,.45)}
+.bar{display:flex;align-items:center;gap:8px;padding:11px 15px;background:#191a35;font-size:13px;color:#b9b6da}
 .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
 .bar b{margin-inline-start:auto;font-weight:600}
-.msg{margin:18px;padding:18px 20px;border-radius:18px;background:linear-gradient(150deg,rgba(255,107,74,.16),rgba(139,124,255,.14));border:1px solid rgba(255,255,255,.1);white-space:pre-wrap;font-size:15.5px;line-height:2;min-height:17.5em}
-.copyrow{padding:0 18px 20px;display:flex;justify-content:center}
-.copyrow .btn{width:100%;justify-content:center}
-.how{list-style:none;display:grid;gap:14px;counter-reset:s}
-.how li{counter-increment:s;display:flex;gap:16px;padding:18px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
-.how li::before{content:counter(s,arabic-indic);flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:21px;background:var(--ink);color:var(--night)}
-.how b{display:block;font-weight:700}
-.how span{color:#bdb5a6;font-size:14.5px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid rgba(255,255,255,.08);direction:ltr}
+.row code{flex:1;min-width:0;font:13px/1.65 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;text-align:left}
+.row code b{color:#48ead2;font-weight:700}
+.row button{flex:none;direction:rtl;padding:4px 13px}
+.row em{font-style:normal}
+.term+.term{margin-top:12px}
+.devnote{margin-top:auto;background:rgba(255,255,255,.82);border-radius:20px;padding:14px 16px;font-size:14.5px;color:#241a14}
+.talk{max-width:760px;margin:26px auto 0;background:#fff8ec;color:#241a14;border-radius:32px;padding:22px clamp(14px,3vw,28px) 26px;display:flex;flex-direction:column;gap:12px}
+.talk h3{text-align:center;text-wrap:balance;font-size:clamp(30px,4.4vw,44px)}
+.bub{max-width:90%;padding:12px 17px;border-radius:20px;opacity:0;translate:0 22px;transition:opacity .55s,translate .55s cubic-bezier(.2,.9,.3,1.3);transition-delay:var(--d,0s)}
+.talk.go .bub{opacity:1;translate:0 0}
+.bub.me{align-self:flex-start;background:linear-gradient(105deg,#7c4dff,#3f8cff);color:#fff;border-start-start-radius:6px;font-weight:600}
+.bub.ai{align-self:flex-end;background:#fff;border:1px solid #f1e1c6;border-start-end-radius:6px}
+.clip{display:block;width:max-content;max-width:100%;margin-bottom:6px;padding:2px 10px;border-radius:10px;background:rgba(255,255,255,.22);font-size:12.5px;direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0;list-style:none}
+.chips li{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(36,26,20,.14);opacity:0;scale:.5;transition:opacity .3s,scale .35s cubic-bezier(.2,.9,.3,1.6);transition-delay:var(--d)}
+.talk.go .chips li{opacity:1;scale:1}
+.making{height:9px;margin-top:9px;border-radius:99px;background:#f1e6d4;overflow:hidden}
+.making i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#48ead2,#7c4dff,#ff6296,#ffc24b)}
+.talk.go .making i{width:100%;transition:width 3.2s ease 3.4s}
 .needs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px;list-style:none;font-size:14px}
 .needs li{padding:7px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#d9d2c4}
-.menu{margin-top:28px;border-radius:22px;border:1px solid rgba(255,255,255,.12);background:#15131d;padding:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
-.menu div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;font-size:14px;transition:background .25s,transform .25s}
-.menu div.on{background:linear-gradient(95deg,rgba(255,194,75,.22),rgba(255,107,74,.2));transform:scale(1.015)}
-.menu code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--amber)}
 
 /* end */
 .end{position:relative;text-align:center;padding:clamp(90px,14vw,170px) 18px;overflow:hidden;isolation:isolate}
@@ -248,8 +279,9 @@ footer small{display:block;margin-top:10px;font-size:12.5px;opacity:.75}
   .rail{bottom:12px;gap:6px}
   .rail button{width:9px;height:9px;border-radius:50%;border:0;background-image:none!important;background-color:currentColor;opacity:.3}
   .rail button.on{opacity:1;transform:scale(1.35);background-color:var(--sacc)}
-  .steps,.install{grid-template-columns:1fr}
-  .menu{grid-template-columns:1fr}
+  .steps,.ways{grid-template-columns:1fr}
+  .moves li{padding-inline-start:60px}
+  .moves li::before{inset-inline-start:10px}
   .decor .stamp{display:none}
   .d-hud u.tl,.d-hud u.tr{top:62px}.d-hud u.bl,.d-hud u.br{bottom:36px}
   .d-grid svg{display:none}
@@ -268,6 +300,8 @@ footer small{display:block;margin-top:10px;font-size:12.5px;opacity:.75}
   .d-route .route,.d-grid .ln,.d-pen path{stroke-dashoffset:0}
   .d-layers .lay{transform:none}
   .typing{width:auto}
+  .bub,.chips li{opacity:1;translate:none;scale:1}
+  .making i{width:100%}
 }
 </style>
 </head>
@@ -277,7 +311,7 @@ footer small{display:block;margin-top:10px;font-size:12.5px;opacity:.75}
 
 <nav>
   <a class="brand" href="#top"><img src="assets/icon.png" alt=""><span class="ltr">iconreem-reel trend style</span></a>
-  <a class="navbtn" href="#install">ثبّت الإضافة</a>
+  <a class="navbtn" href="#install">ثبّتها الآن</a>
 </nav>
 
 <header class="hero" id="top">
@@ -290,7 +324,7 @@ footer small{display:block;margin-top:10px;font-size:12.5px;opacity:.75}
     <div class="rotor" id="rotor"></div>
     <p class="lead">اكتب فكرتك بجملة، واختر الستايل، وClaude يبني المشهد ويصوّره ريلًا طوليًّا بحروف عربية سليمة.</p>
     <div class="cta">
-      <a class="btn primary" href="#install">ثبّت الإضافة</a>
+      <a class="btn primary" href="#install">ثبّتها الآن</a>
       <a class="btn ghost" href="#styles">شاهد الستايلات</a>
     </div>
     <ul class="facts"><li><b>10</b> ستايلات</li><li><b class="ltr">1080×1920</b></li><li>من اليمين إلى اليسار</li><li>مؤثرات صوتية بلا موسيقى</li></ul>
@@ -372,31 +406,59 @@ footer small{display:block;margin-top:10px;font-size:12.5px;opacity:.75}
 </section>
 
 <section class="block" id="install">
-  <div class="head reveal"><h2>ثبّتها <span class="grad">برسالة واحدة</span></h2><p>من تطبيق Claude على حاسوبك، بلا طرفية.</p></div>
-  <div class="install">
-    <div class="win reveal">
-      <div class="bar" dir="ltr"><i></i><i></i><i></i><b>Claude · Code</b></div>
-      <pre class="msg" id="msg" dir="rtl" style="font-family:inherit"></pre>
-      <div class="copyrow"><button class="btn primary" id="copy" type="button">انسخ الرسالة</button></div>
-    </div>
-    <ol class="how">
-      <li class="reveal"><div><b>افتح تبويب <span class="ltr">Code</span></b><span>في تطبيق Claude على الكمبيوتر، واختر مجلدًا للعمل.</span></div></li>
-      <li class="reveal"><div><b>الصق الرسالة وأرسلها</b><span>يتولّى Claude التثبيت، ويستأذنك قبل أي شيء ناقص.</span></div></li>
-      <li class="reveal"><div><b>ابدأ محادثة جديدة</b><span>اكتب <span class="ltr">/</span> واختر الستايل، أو اطلبه بكلامك: «ريل كولاج عن متجري».</span></div></li>
-    </ol>
+  <div class="head reveal"><h2>ثبّتها <span class="grad">بطريقتك</span></h2><p>اختر الطريق الذي يشبهك، والنتيجة واحدة.</p></div>
+  <div class="ways">
+    <article class="way easy reveal">
+      <span class="tag">🎨 لغير المبرمجين</span>
+      <h3>اسحب وأفلت</h3>
+      <p>بلا طرفية ولا أوامر.</p>
+      <ol class="moves">
+        <li><b>نزّل المهارة</b><small>ملف واحد صغير.</small>
+          <a class="btn dl" href="https://github.com/reemalfadly/iconreem-reel-trend-style/releases/latest/download/iconreem-reel-trend-style.zip">⬇︎ نزّل الملف</a></li>
+        <li><b>اسحبه إلى <span class="ltr">Claude</span></b><small>في تطبيق Claude على الكمبيوتر، <span style="white-space:nowrap">تبويب <span class="ltr">Code</span>.</span> اختر أي مجلد للعمل، ثم أسقط الملف كما هو.</small>
+          <div class="drag" aria-hidden="true"><div class="zone">أفلت هنا</div><i>ZIP</i></div></li>
+        <li><b>اكتب وأرسل</b>
+          <button class="say" type="button" data-copy="ثبّت المهارة">ثبّت المهارة <em>انسخ</em></button></li>
+      </ol>
+    </article>
+    <article class="way dev reveal">
+      <span class="tag">💻 للمبرمجين</span>
+      <h3>بسطرين</h3>
+      <p>إضافة تُثبَّت من المتجر وتُحدَّث منه.</p>
+      <div class="term">
+        <div class="bar" dir="ltr"><i></i><i></i><i></i><b>Claude Code</b></div>
+        <div class="row"><code><b>/plugin</b> marketplace add reemalfadly/iconreem-reel-trend-style</code><button type="button" data-copy="/plugin marketplace add reemalfadly/iconreem-reel-trend-style"><em>انسخ</em></button></div>
+        <div class="row"><code><b>/plugin</b> install iconreem-reel-trend-style@iconreem-reels</code><button type="button" data-copy="/plugin install iconreem-reel-trend-style@iconreem-reels"><em>انسخ</em></button></div>
+        <div class="row"><code><b>/iconreem-reel-trend-style:reel</b></code><button type="button" data-copy="/iconreem-reel-trend-style:reel"><em>انسخ</em></button></div>
+      </div>
+      <div class="term" style="margin-bottom:14px">
+        <div class="bar" dir="rtl" style="justify-content:flex-start">للتعديل على الشيفرة</div>
+        <div class="row"><code><b>git clone</b> https://github.com/reemalfadly/iconreem-reel-trend-style</code><button type="button" data-copy="git clone https://github.com/reemalfadly/iconreem-reel-trend-style"><em>انسخ</em></button></div>
+      </div>
+      <p class="devnote">السطر الأخير يعرض الستايلات. ولكل ستايل أمره الخاص، فالكولاج مثلًا <span class="ltr">/iconreem-reel-trend-style:collage</span> وعلى هذا النحو البقية. والشيفرة كلها في&#32;<a href="https://github.com/reemalfadly/iconreem-reel-trend-style" target="_blank" rel="noopener"><b class="ltr">GitHub</b></a>.</p>
+    </article>
+  </div>
+  <div class="talk" id="talk">
+    <h3>وبعدها… <span class="grad">قل فكرتك فقط</span></h3>
+    <div class="bub me" style="--d:.1s"><span class="clip">📎 iconreem-reel-trend-style.zip</span>ثبّت المهارة</div>
+    <div class="bub ai" style="--d:.8s">تم التثبيت ✓ أهلًا بك في استوديو الريلز 🎬 عندي عشرة ستايلات:
+      <ul class="chips" id="chips"></ul>
+      <b>اكتب فكرتك ورقم الستايل.</b></div>
+    <div class="bub me" style="--d:2.2s">متجري للقهوة المختصة، ستايل 4</div>
+    <div class="bub ai" style="--d:3s">تمام، أصمّم لك ريل الكولاج الآن ✂️<div class="making"><i></i></div></div>
   </div>
   <ul class="needs reveal">
     <li>حاسوب، لا هاتف</li>
     <li>اشتراك Claude يشمل <span class="ltr">Claude Code</span></li>
-    <li><span class="ltr">Node</span> و<span class="ltr">ffmpeg</span> و<span class="ltr">Python</span></li>  </ul>
-  <div class="menu reveal" id="menu"></div>
+    <li><span class="ltr">Node</span> و<span class="ltr">ffmpeg</span> و<span class="ltr">Python</span>، يثبّتها Claude بإذنك</li>
+  </ul>
 </section>
 
 <section class="end">
   <div class="floaters" id="floaters" aria-hidden="true"></div>
   <h2 class="reveal">أيُّ ستايلٍ<br><span class="grad">يشبهك؟</span></h2>
   <div class="cta reveal">
-    <a class="btn primary" href="#install">ثبّت الإضافة</a>
+    <a class="btn primary" href="#install">ثبّتها الآن</a>
     <button class="btn ghost" id="share" type="button">انسخ الرابط لحاسوبك</button>
   </div>
 </section>
@@ -573,16 +635,12 @@ footer small{display:block;margin-top:10px;font-size:12.5px;opacity:.75}
   addEventListener('resize', onScroll);
   onScroll();
 
-  /* ---------- steps, menu, floaters ---------- */
+  /* ---------- steps, floaters ---------- */
   $$('#fan i').forEach((el, i) => { el.style.backgroundImage = `url(${poster(S[[3, 7, 9, 1][i]].k)})`; });
   $$('.step').forEach((el) => el.addEventListener('pointermove', (e) => {
     const r = el.getBoundingClientRect();
     el.style.setProperty('--px', `${e.clientX - r.left}px`); el.style.setProperty('--py', `${e.clientY - r.top}px`);
   }));
-  const menu = $('#menu');
-  menu.innerHTML = S.map((s) => `<div><span>${s.n}</span><code class="ltr">/…:${s.c}</code></div>`).join('');
-  let mi = 0;
-  if (!still) setInterval(() => { [...menu.children].forEach((d, i) => d.classList.toggle('on', i === mi)); mi = (mi + 1) % S.length; }, 900);
   [['6%', '12%', -9], ['16%', '62%', 8], ['3%', '74%', -5], ['82%', '10%', 10], ['90%', '52%', -8], ['76%', '70%', 6]]
     .forEach(([x, y, r], i) => {
       const f = document.createElement('i');
@@ -590,31 +648,22 @@ footer small{display:block;margin-top:10px;font-size:12.5px;opacity:.75}
       $('#floaters').appendChild(f);
     });
 
-  /* ---------- install message ---------- */
-  const message = [
-    'ثبّت لي ستايلات الريلز من هذا المستودع في GitHub:',
-    'reemalfadly/iconreem-reel-trend-style',
-    '',
-    '١) أضفه متجرَ إضافات وثبّت منه الإضافة التي تحمل اسمه.',
-    'وإن تعذّر ذلك فنزّل المستودع إلى مجلد باسمه في مجلدي.',
-    '٢) افحص متطلبات التصوير، واستأذنّي قبل تثبيت أي شيء ناقص.',
-    '٣) ثم اعرض عليّ الستايلات لأختار منها.',
-  ].join('\n');
-  const msg = $('#msg');
+  /* ---------- install: copy buttons, and the chat that plays itself ---------- */
+  $$('[data-copy]').forEach((b) => {
+    const tag = b.querySelector('em');
+    b.onclick = async () => {
+      const ok = await copy(b.dataset.copy);
+      tag.textContent = ok ? 'تم ✓' : 'ظلّل وانسخ';
+      if (ok) burst(b);
+      setTimeout(() => { tag.textContent = 'انسخ'; }, 2200);
+    };
+  });
+  $('#chips').innerHTML = S.map((s, i) => `<li style="--d:${(1.1 + i * .09).toFixed(2)}s;background:${s.bg};color:${s.ink}">${i + 1} · ${s.n}</li>`).join('');
   new IntersectionObserver(([e], o) => {
     if (!e.isIntersecting) return;
     o.disconnect();
-    if (still) { msg.textContent = message; return; }
-    let n = 0;
-    const type = () => { n += 3; msg.textContent = message.slice(0, n); if (n < message.length) setTimeout(type, 24); };
-    type();
-  }, { threshold: .25 }).observe(msg);
-  $('#copy').onclick = async (e) => {
-    const b = e.currentTarget, ok = await copy(message);
-    msg.textContent = message;
-    b.textContent = ok ? 'تم النسخ ✓ الصقها في Claude' : 'ظلّل النص وانسخه';
-    if (ok) burst(b);
-  };
+    e.target.classList.add('go');
+  }, { threshold: .25 }).observe($('#talk'));
   $('#share').onclick = async (e) => {
     const b = e.currentTarget, url = 'https://reemalfadly.github.io/iconreem-reel-trend-style/';
     if (await copy(url)) { b.textContent = 'تم نسخ الرابط ✓'; burst(b); } else b.textContent = url;
@@ -625,6 +674,6 @@ footer small{display:block;margin-top:10px;font-size:12.5px;opacity:.75}
   $$('.reveal').forEach((el) => seen.observe(el));
 })();
 </script>
-<noscript><style>.reveal,.w{opacity:1;transform:none;filter:none}</style></noscript>
+<noscript><style>.reveal,.w{opacity:1;transform:none;filter:none}.bub,.chips li{opacity:1;translate:none;scale:1}</style></noscript>
 </body>
 </html>
