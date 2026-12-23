@@ -1,0 +1,13 @@
+{
+  "name": "iconreem-reel-trend-style",
+  "version": "1.0.0",
+  "description": "عشرة ستايلات ريلز عربية 9:16 من الترندات، لكل ستايل وصفة كاملة وأداة تصوير دقيقة. Ten trending 9:16 Arabic reel styles with complete recipes and a deterministic renderer.",
+  "author": {
+    "name": "م. ريم الفضلي (Reem Alfadly)",
+    "url": "https://github.com/reemalfadly"
+  },
+  "homepage": "https://reemalfadly.github.io/iconreem-reel-trend-style/",
+  "repository": "https://github.com/reemalfadly/iconreem-reel-trend-style",
+  "license": "MIT",
+  "keywords": ["reels", "arabic", "rtl", "motion", "video"]
+}

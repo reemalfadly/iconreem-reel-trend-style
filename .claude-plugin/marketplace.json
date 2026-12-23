@@ -1,0 +1,12 @@
+{
+  "name": "iconreem-reels",
+  "description": "ستايلات ريلز عربية 9:16 من الترندات. Trending Arabic reel styles.",
+  "owner": { "name": "Reem Alfadly", "url": "https://github.com/reemalfadly" },
+  "plugins": [
+    {
+      "name": "iconreem-reel-trend-style",
+      "source": "./",
+      "description": "عشرة ستايلات ريلز عربية 9:16 من الترندات. Ten trending Arabic reel styles."
+    }
+  ]
+}

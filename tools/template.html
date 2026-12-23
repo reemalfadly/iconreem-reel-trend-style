@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Zain:wght@800&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f6efe2}
+  #stage{position:relative;width:1080px;height:1920px;font-family:'IBM Plex Sans Arabic';color:#2b2520}
+  .line{position:absolute;left:90px;width:900px;text-align:center;font-family:Zain;font-weight:800;font-size:120px;line-height:1.25}
+  #end{position:absolute;left:0;top:1180px;width:1080px;text-align:center;font-family:Zain;font-weight:800;font-size:96px;color:#a8462f}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="line" id="a" style="top:520px">فكرةٌ في رأسك</div>
+  <div class="line" id="b" style="top:760px">تصير كتابًا</div>
+  <div id="end">ابدأ الآن</div>
+</div>
+<script>
+// Everything is a pure function of t: no timers, no CSS animation, so every frame renders the same way.
+const $ = (id) => document.getElementById(id);
+const clamp = (v) => Math.min(1, Math.max(0, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const out = (p) => 1 - Math.pow(1 - p, 3);
+window.DUR = 6;
+window.SFX = [{ t: 0.3, type: 'pop' }, { t: 1.6, type: 'paper' }, { t: 3.4, type: 'stamp' }];
+const rise = (el, t, a) => { const p = out(prog(t, a, a + .5)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 60}px)`; };
+window.seek = async (t) => { rise($('a'), t, .3); rise($('b'), t, 1.6); rise($('end'), t, 3.4); };
+window.ready = document.fonts.ready.then(() => Promise.all([...document.fonts].map((f) => f.load()))).then(() => window.seek(0));
+</script>
+</body>
+</html>
